@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-vintage: #5D4037;
+    --primary-light: #8D6E63;
+    --accent-gold: #C5A059;
+    --accent-gold-light: #E3C184;
+    --bg-bone: #FAF9F6;
+    --text-main: #2C1D1A;
+    --text-muted: #6D5B57;
+  }
+
+  body {
+    @apply bg-[#FAF9F6] text-[#2C1D1A] antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .vintage-card {
+    @apply bg-white border border-[#E8E2D6] shadow-sm rounded-none transition-all duration-500 hover:shadow-2xl hover:border-[#C5A059]/30;
+  }
+
+  .glass-header {
+    @apply bg-white/90 backdrop-blur-md border-b border-[#E8E2D6] shadow-sm;
+  }
+
+  .btn-royal {
+    @apply relative overflow-hidden bg-[#5D4037] text-white font-bold px-8 py-3 tracking-widest uppercase text-xs transition-all duration-500 hover:bg-[#2C1D1A] hover:letter-spacing-more border border-transparent active:scale-95;
+  }
+
+  .btn-outline-royal {
+    @apply border-2 border-[#5D4037] text-[#5D4037] font-bold px-8 py-3 tracking-widest uppercase text-xs transition-all duration-500 hover:bg-[#5D4037] hover:text-white active:scale-95;
+  }
+
+  .text-royal {
+    @apply text-[#C5A059];
+  }
+
+  .bg-vintage-gradient {
+    @apply bg-gradient-to-br from-[#5D4037] to-[#2C1D1A];
+  }
+
+  .ornament-border {
+    @apply relative py-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-24 after:h-px after:bg-[#C5A059];
+  }
+
+  .letter-spacing-more {
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Custom transitions for royal vibe */
+.royal-transition {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
